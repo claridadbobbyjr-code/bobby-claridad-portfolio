@@ -185,6 +185,16 @@ describe('navigation', () => {
     expect(desktopLinks.map((a) => a.textContent)).toEqual(navItems.map((n) => n.label));
   });
 
+  it('has a Designs link that opens the Figma email designs in a new tab', () => {
+    render(<App />);
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    const [designs] = within(nav).getAllByRole('link', { name: /^Designs/ });
+    expect(designs).toHaveTextContent('Designs');
+    expect(designs.getAttribute('href')).toMatch(/^https:\/\/www\.figma\.com\/design\/Xfq1evRuyZryTWcUwDTm08\//);
+    expect(designs).toHaveAttribute('target', '_blank');
+    expect(designs.getAttribute('rel')).toContain('noopener');
+  });
+
   it('has a nav link for every nav item, each targeting an existing section', () => {
     const { container } = render(<App />);
     const nav = screen.getByRole('navigation', { name: 'Primary' });
@@ -220,7 +230,7 @@ describe('navigation', () => {
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     const menu = document.getElementById('mobile-menu')!;
-    expect(within(menu).getAllByRole('link')).toHaveLength(navItems.length + 1); // + email
+    expect(within(menu).getAllByRole('link')).toHaveLength(navItems.length + 2); // + Designs (Figma) + booking
 
     await user.keyboard('{Escape}');
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');

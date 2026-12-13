@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarDays, Menu, Send, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Menu, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { bookingLink, navItems } from '../content/site';
+import { bookingLink, designsLink, navItems } from '../content/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { navSpring } from '../lib/motion';
 import { scrollToId } from '../lib/scroll';
@@ -137,6 +137,18 @@ export function Navbar() {
                   </li>
                 );
               })}
+              <li>
+                <motion.a
+                  {...designsLink}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`${linkClass(false)} inline-flex items-center gap-0.5`}
+                  aria-label="Designs (opens Figma in a new tab)"
+                >
+                  Designs
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </motion.a>
+              </li>
             </ul>
             <span className="h-6 w-px bg-border/50" aria-hidden="true" />
             <ThemeToggle />
@@ -188,6 +200,16 @@ export function Navbar() {
                     </li>
                   );
                 })}
+                <li>
+                  <a
+                    {...designsLink}
+                    className="flex items-center gap-1 rounded-lg px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground"
+                    aria-label="Designs (opens Figma in a new tab)"
+                  >
+                    Designs
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
                 <li>
                   <a
                     {...bookingLink}

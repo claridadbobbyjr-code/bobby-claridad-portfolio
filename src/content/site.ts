@@ -23,6 +23,8 @@ export const profile = {
   phoneHref: 'tel:+639518798280',
   /** Every "hire / start a project" button opens this booking page in a new tab. */
   calendly: 'https://calendly.com/claridadbobbyjr/30min',
+  /** The "Designs" nav link opens this Figma file (email design templates) in a new tab. */
+  figma: 'https://www.figma.com/design/Xfq1evRuyZryTWcUwDTm08/Bobby-%7C-Email-Design-Templates?node-id=0-1&t=Wr3TacXUukpCOOcv-1',
   whatsapp: '+63 951 879 8280',
   whatsappHref: 'https://wa.me/639518798280',
   /** Discord has no public link by username, so the site offers it as copy-to-clipboard. */
@@ -33,6 +35,9 @@ export const profile = {
 
 /** Spread onto any <a> that should open the Calendly booking page. */
 export const bookingLink = { href: profile.calendly, target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/** Spread onto the "Designs" nav link: Bobby's email design templates in Figma, new tab. */
+export const designsLink = { href: profile.figma, target: '_blank', rel: 'noopener noreferrer' } as const;
 
 const enquirySubject = encodeURIComponent('Project enquiry from your portfolio');
 const enquiryBody = encodeURIComponent(

@@ -44,7 +44,7 @@ test.describe('page', () => {
     const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')!));
     for (const h of hrefs) {
       if (h.startsWith('#')) expect(await page.locator(h).count(), h).toBe(1);
-      else expect(h, h).toMatch(/^(mailto:|tel:|https:\/\/calendly\.com\/claridadbobbyjr\/30min$|https:\/\/wa\.me\/639518798280$|https:\/\/mail\.google\.com\/mail\/\?view=cm&|https:\/\/outlook\.live\.com\/mail\/0\/deeplink\/compose\?|\/Bobby-Claridad-Resume\.pdf$)/);
+      else expect(h, h).toMatch(/^(mailto:|tel:|https:\/\/calendly\.com\/claridadbobbyjr\/30min$|https:\/\/wa\.me\/639518798280$|https:\/\/www\.figma\.com\/design\/Xfq1evRuyZryTWcUwDTm08\/|https:\/\/mail\.google\.com\/mail\/\?view=cm&|https:\/\/outlook\.live\.com\/mail\/0\/deeplink\/compose\?|\/Bobby-Claridad-Resume\.pdf$)/);
     }
     // external pages open in a new tab and never get a handle on this one
     for (const a of await page.locator('a[href^="https://"]').all()) {
@@ -275,11 +275,11 @@ test.describe('animations', () => {
 test.describe('desktop only', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'desktop layout'));
 
-  test('the menu shows exactly the six requested links', async ({ page }) => {
+  test('the menu shows the six section links plus Designs (Figma)', async ({ page }) => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
     const labels = await nav.locator('ul a').allTextContents();
-    expect(labels.map((l) => l.trim())).toEqual(['About', 'Services', 'Experience', 'Projects', 'Testimonials', 'Contact']);
+    expect(labels.map((l) => l.trim())).toEqual(['About', 'Services', 'Experience', 'Projects', 'Testimonials', 'Contact', 'Designs']);
   });
 
   test('nav click scrolls to the section and moves the active underline', async ({ page }) => {
